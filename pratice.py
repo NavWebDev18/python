@@ -1,0 +1,82 @@
+class Node:
+    def __init__(self,data:any):
+        self.data = data 
+        self.next = None 
+
+class SinglyLinkedList:
+    def __init__(self): 
+        self.head = None
+
+    def append(self,data:any)-> None:
+        new_node = Node(data)
+        
+        if not self.head:
+            self.head = new_node 
+        else:
+            curr = self.head 
+            while curr.next is not None:
+                curr = curr.next 
+
+            curr.next = new_node 
+
+    def traversal(self) -> None:
+
+        if not self.head:
+            print("SLL is Empty")
+        else:
+            curr = self.head 
+            while curr is not None:
+                print(curr.data,end = " ")
+                curr = curr.next 
+            print()
+
+    def insert(self,data:any,position:int)-> None:
+        new_node = Node(data)
+        if position == 0:
+            new_node.next = self.head 
+            self.head = new_node 
+        else:
+            prev_node = None 
+            curr_node = self.head 
+            count = 0 
+            while curr_node is not None and count < position:
+                prev_node = curr_node 
+                curr_node = curr_node.next 
+                count += 1 
+            prev_node.next = new_node 
+            new_node.next = curr_node
+
+    def delete(self,data:any)->None:
+        temp = self.head 
+        if temp.next is not None:
+            if temp.data == data:
+                self.head = temp.next 
+                temp.next = None 
+                del temp 
+                return 
+            else:
+                prev_node =  None 
+                isFound = False 
+                while temp is not None:
+                    if temp.data == data:
+                        isFound = True 
+                        break
+                    prev_node = temp 
+                    temp = temp.next 
+                if isFound:
+                    prev_node.next = temp.next 
+                    del temp 
+                else:
+                    print("Node not found")
+
+
+sll = SinglyLinkedList()
+sll.append(10)
+sll.append(3.8)
+sll.insert("Naveen",2)
+sll.insert("Kumar",4)
+sll.insert(1,8)
+sll.insert("P",0)
+sll.delete(1)
+sll.delete("P")
+sll.traversal()
