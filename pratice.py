@@ -1,82 +1,28 @@
-class Node:
-    def __init__(self,data:any):
-        self.data = data 
-        self.next = None 
-
-class SinglyLinkedList:
-    def __init__(self): 
-        self.head = None
-
-    def append(self,data:any)-> None:
-        new_node = Node(data)
-        
-        if not self.head:
-            self.head = new_node 
+def merge(a,st,mid,end):
+    i = st 
+    j = mid+1 
+    temp = []
+    while i <= mid and j <= end:
+        if a[i] <= a[j]:
+            temp.append(a[i])
+            i += 1 
         else:
-            curr = self.head 
-            while curr.next is not None:
-                curr = curr.next 
+            temp.append(a[j]) 
+            j += 1 
+    if i <= mid:
+        temp.extend(a[i:mid+1])
+    if j <= end:
+        temp.extend(a[j:end+1])
+    for id in range(len(temp)):
+        a[id+st] = temp[id]
 
-            curr.next = new_node 
+def mergeSort(a, st,end):
+    if st < end:
+        mid = st + (end - st) // 2
+        mergeSort(a,st,mid)
+        mergeSort(a,mid+1,end)
+        merge(a,st,mid,end)
 
-    def traversal(self) -> None:
-
-        if not self.head:
-            print("SLL is Empty")
-        else:
-            curr = self.head 
-            while curr is not None:
-                print(curr.data,end = " ")
-                curr = curr.next 
-            print()
-
-    def insert(self,data:any,position:int)-> None:
-        new_node = Node(data)
-        if position == 0:
-            new_node.next = self.head 
-            self.head = new_node 
-        else:
-            prev_node = None 
-            curr_node = self.head 
-            count = 0 
-            while curr_node is not None and count < position:
-                prev_node = curr_node 
-                curr_node = curr_node.next 
-                count += 1 
-            prev_node.next = new_node 
-            new_node.next = curr_node
-
-    def delete(self,data:any)->None:
-        temp = self.head 
-        if temp.next is not None:
-            if temp.data == data:
-                self.head = temp.next 
-                temp.next = None 
-                del temp 
-                return 
-            else:
-                prev_node =  None 
-                isFound = False 
-                while temp is not None:
-                    if temp.data == data:
-                        isFound = True 
-                        break
-                    prev_node = temp 
-                    temp = temp.next 
-                if isFound:
-                    prev_node.next = temp.next 
-                    del temp 
-                else:
-                    print("Node not found")
-
-
-sll = SinglyLinkedList()
-sll.append(10)
-sll.append(3.8)
-sll.insert("Naveen",2)
-sll.insert("Kumar",4)
-sll.insert(1,8)
-sll.insert("P",0)
-sll.delete(1)
-sll.delete("P")
-sll.traversal()
+a = list(map(int,input().split()))
+mergeSort(a,0,len(a)-1)
+print(a)
